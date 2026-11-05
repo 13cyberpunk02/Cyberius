@@ -5,7 +5,7 @@
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=flat-square&logo=dotnet)
 ![Angular](https://img.shields.io/badge/Angular-21+-DD0031?style=flat-square&logo=angular)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?style=flat-square&logo=postgresql)
-![MinIO](https://img.shields.io/badge/MinIO-S3-C72E49?style=flat-square&logo=minio)
+![SeaweedFS](https://img.shields.io/badge/SeaweedFS-3.80-4A8B6A?style=flat-square)
 
 ---
 
@@ -26,7 +26,7 @@ Cyberius — это блог-платформа для публикации те
 | ASP.NET Core Minimal API | 10 | HTTP API |
 | Entity Framework Core | 9 | ORM |
 | PostgreSQL | 16 | База данных |
-| MinIO | latest | Хранилище файлов (S3-совместимое) |
+| SeaweedFS | latest | Хранилище файлов (S3-совместимое) |
 | ASP.NET Identity | — | Управление пользователями |
 | SignalR | — | Real-time уведомления |
 | JWT Bearer | — | Аутентификация |
@@ -87,7 +87,7 @@ Infrastructure → Domain
 - ✍️ Редактор статей с блоковой структурой контента
 - 📝 Черновики — автосохранение в localStorage
 - 📊 Статистика: просмотры за 30 дней, топ статей, реакции
-- 🖼️ Загрузка изображений в MinIO
+- 🖼️ Загрузка изображений в SeaweedFS
 - ⌨️ Горячие клавиши: `Ctrl+S` — сохранить, `Ctrl+Enter` — опубликовать
 - 🔒 Защита от случайного закрытия страницы при несохранённых изменениях
 
@@ -111,7 +111,7 @@ Infrastructure → Domain
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
 - [Node.js 20+](https://nodejs.org/)
-- [Docker](https://www.docker.com/) (для PostgreSQL и MinIO)
+- [Docker](https://www.docker.com/) (для PostgreSQL и SeaweedFS)
 - [Angular CLI](https://angular.io/cli) `npm install -g @angular/cli`
 
 ### 1. Запуск инфраструктуры

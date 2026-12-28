@@ -1,0 +1,35 @@
+<!-- Аврора: большие мягкие неоновые свечения -->
+<div class="neon-aurora">
+  <span class="aurora-orb orb-cyan"></span>
+  <span class="aurora-orb orb-magenta"></span>
+  <span class="aurora-orb orb-violet"></span>
+  <span class="aurora-orb orb-teal"></span>
+</div>
+
+<!-- Верхняя «голо-сетка» -->
+<div class="neon-grid-top"></div>
+
+<!-- Перспективный пол-сетка, уходящий к горизонту -->
+<div class="neon-horizon">
+  <div class="neon-floor"></div>
+</div>
+
+<!-- Частицы данных -->
+<div class="neon-particles">
+  @for (p of particles; track $index) {
+    <span
+      class="neon-particle p-{{ p.hue }}"
+      [style.left.%]="p.left"
+      [style.width.px]="p.size"
+      [style.height.px]="p.size"
+      [style.animation-duration.s]="p.duration"
+      [style.animation-delay.s]="p.delay"
+      [style.--drift]="p.drift + 'px'"
+    ></span>
+  }
+</div>
+
+<!-- Сканлайны + бегущая полоса развёртки + виньетка -->
+<div class="neon-scanlines"></div>
+<div class="neon-scanbeam"></div>
+<div class="neon-vignette"></div>

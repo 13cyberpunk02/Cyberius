@@ -1,300 +1,265 @@
 <header
-  class="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
+  class="term-header fixed top-0 left-0 right-0 z-50 transition-all duration-500"
   [class.header-scrolled]="isScrolled()"
-  [class.py-4]="!isScrolled()"
-  [class.py-2]="isScrolled()"
+  [class.pt-3]="!isScrolled()"
+  [class.pt-0]="isScrolled()"
 >
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div
-      class="glass-card flex items-center justify-between px-3 sm:px-6 py-3 rounded-2xl transition-all duration-500"
-      [class.shadow-glow]="isScrolled()"
-    >
-      <!-- Logo -->
-      <a href="/" class="flex items-center gap-3 group">
-        <div class="logo-icon w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold text-lg select-none">
-          <span class="relative z-10"><fa-icon [icon]="faCode" /></span>
-        </div>
-        <div class="hidden min-[420px]:block">
-          <div class="leading-tight">
-            <span class="block text-sm font-bold tracking-wide text-sky-400 group-hover:text-sky-300 transition-colors">Cyberius</span>
-            <span class="block text-xs text-slate-400 font-mono">.NET & Angular</span>
-          </div>
-        </div>
-      </a>
+  <div class="max-w-7xl mx-auto px-0 sm:px-6 lg:px-8">
+    <div class="term-bar">
 
-      <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center p-1 rounded-2xl nav-segment">
-        @for (link of navLinks; track link.href) {
-          <a
-            [routerLink]="link.href"
-            routerLinkActive="nav-segment-active"
-            [routerLinkActiveOptions]="{ exact: link.exact }"
-            class="nav-segment-item px-4 py-1.5 rounded-xl text-sm font-medium transition-all duration-200"
-          >
-            <fa-icon [icon]="link.icon" />
-            {{ link.label }}
-          </a>
-        }
-      </nav>
-
-      <!-- Actions -->
-      <div class="flex items-center gap-1.5 sm:gap-3">
-
-        <div class="relative search-wrapper">
-          <button
-            (click)="toggleSearch($event)"
-            class="theme-btn w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95"
-            title="Поиск">
-            <fa-icon [icon]="faMagnifyingGlass" class="text-slate-400" />
-          </button>
-          @if (showSearch()) {
-            <div class="absolute right-0 top-12 w-72 dropdown-solid rounded-xl p-2 shadow-lg animate-fadeInUp border border-white/20 z-50">
-              <form (ngSubmit)="submitSearch()" class="flex gap-2">
-                <input
-                  id="header-search"
-                  type="text"
-                  [ngModel]="searchQuery()"
-                  (ngModelChange)="searchQuery.set($event)"
-                  name="q"
-                  placeholder="Поиск статей..."
-                  class="email-input flex-1 px-3 py-2 rounded-lg text-sm"
-                  (click)="$event.stopPropagation()"
-                />
-                <button type="submit"
-                        class="btn-primary px-3 py-2 rounded-lg text-sm font-medium text-white">
-                  <fa-icon [icon]="faArrowRight" />
-                </button>
-              </form>
-            </div>
-          }
-        </div>
-
-        <!-- Notifications bell (only for authenticated) -->
-        @if (authService.isAuthenticated()) {
-          <div class="relative notifications-wrapper">
-            <button
-              (click)="toggleNotifications($event)"
-              class="theme-btn w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 relative"
-              title="Уведомления"
-            >
-              <fa-icon [icon]="faBell" class="text-slate-400" />
-              @if (notifications.unreadCount() > 0) {
-                <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">
-                  {{ notifications.unreadCount() > 9 ? '9+' : notifications.unreadCount() }}
-                </span>
-              }
-            </button>
-
-            @if (showNotifications()) {
-              <div class="absolute right-0 top-12 w-80 dropdown-solid rounded-2xl overflow-hidden shadow-lg z-50 animate-slideDown border border-white/20">
-                <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
-                  <p class="text-sm font-semibold heading-text">Уведомления</p>
-                  @if (notifications.notifications().length > 0) {
-                    <button (click)="notifications.clearAll()"
-                            class="text-xs text-slate-500 hover:text-rose-400 transition-colors">
-                      Очистить
-                    </button>
-                  }
-                </div>
-                <div class="max-h-80 overflow-y-auto">
-                  @if (notifications.notifications().length === 0) {
-                    <div class="px-4 py-8 text-center text-slate-500 text-sm">
-                      <div class="text-3xl mb-2"><fa-icon [icon]="faBell" /></div>
-                      Нет уведомлений
-                    </div>
-                  } @else {
-                    @for (n of notifications.notifications(); track n.id) {
-                      <a
-                        [routerLink]="n.postSlug ? ['/posts', n.postSlug] : null"
-                        (click)="notifications.markRead(n.id); showNotifications.set(false)"
-                        class="flex items-start gap-3 px-4 py-3 hover:bg-white/5 transition-colors cursor-pointer border-b border-white/5 last:border-0"
-                        [class.opacity-60]="n.read"
-                      >
-                        <div class="w-8 h-8 rounded-full overflow-hidden shrink-0 user-avatar-btn flex items-center justify-center text-xs font-bold text-white">
-                          @if (n.actorAvatarUrl; as rawUrl) {
-                            <img [src]="rawUrl.startsWith('http') ? rawUrl : authService.FILES_BASE + rawUrl"
-                                 class="w-full h-full object-cover"
-                                 [alt]="n.actorName"/>
-                          } @else {
-                            {{ n.actorName[0] }}
-                          }
-                        </div>
-                        <div class="flex-1 min-w-0">
-                          <p class="text-xs text-slate-300 leading-snug">{{ n.message }}</p>
-                          @if (n.postTitle) {
-                            <p class="text-[10px] text-slate-500 mt-0.5 truncate">{{ n.postTitle }}</p>
-                          }
-                        </div>
-                        @if (!n.read) {
-                          <div class="w-2 h-2 rounded-full bg-sky-400 shrink-0 mt-1"></div>
-                        }
-                      </a>
-                    }
-                  }
-                </div>
-              </div>
-            }
-          </div>
-        }
-
-        <!-- Theme Toggle -->
-        <button
-          (click)="themeService.toggle()"
-          class="theme-btn w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
-          [title]="themeService.theme() === 'dark' ? 'Светлая тема' : 'Тёмная тема'"
-          aria-label="Toggle theme"
-        >
-          @if (themeService.theme() === 'dark') {
-            <fa-icon [icon]="sunIcon" class="w-fit h-fit text-amber-400" />
-          } @else {
-            <fa-icon [icon]="moonIcon" class="w-fit h-fit text-slate-600" />
-          }
-        </button>
-
-        <!-- ── НЕ авторизован → кнопка Войти ── -->
-        @if (!authService.isAuthenticated()) {
-          <button
-            (click)="openLogin()"
-            class="cta-btn hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white transition-all duration-300 hover:scale-105 active:scale-95"
-          >
-            <fa-icon [icon]="faArrowRightToBracket" size="lg" />
-            Войти
-          </button>
-        }
-
-        <!-- ── Авторизован → аватар с меню ── -->
-        @if (authService.isAuthenticated()) {
-          <!-- Быстрая ссылка на черновики -->
-          <a
-            routerLink="/posts/drafts"
-            class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium btn-secondary transition-all hover:scale-105"
-            title="Мои черновики"
-          >
-            <fa-icon [icon]="faPenToSquare" />
-            Черновики
-          </a>
-          <div class="relative user-menu-wrapper">
-            <!-- Avatar button -->
-            <button
-              (click)="toggleUserMenu($event)"
-              class="user-avatar-btn w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white transition-all duration-300 hover:scale-110 active:scale-95 select-none overflow-hidden"
-              [title]="authService.user()?.email ?? ''"
-              aria-label="Меню пользователя"
-            >
-              @if (authService.avatarUrl()) {
-                <img [src]="authService.avatarUrl()" alt="avatar" class="w-full h-full object-cover"/>
-              } @else {
-                {{ authService.initials() }}
-              }
-            </button>
-
-            <!-- Dropdown menu -->
-            @if (showUserMenu()) {
-              <div class="absolute right-0 top-12 w-56 dropdown-solid rounded-2xl overflow-hidden animate-slideDown shadow-glow z-50">
-
-                <!-- User info -->
-                <div class="px-4 py-3 border-b border-white/10">
-                  <div class="flex items-center gap-3">
-                    <div class="user-avatar-btn w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold text-white shrink-0 overflow-hidden">
-                      @if (authService.avatarUrl()) {
-                        <img [src]="authService.avatarUrl()" alt="avatar" class="w-full h-full object-cover"/>
-                      } @else {
-                        {{ authService.initials() }}
-                      }
-                    </div>
-                    <div class="min-w-0">
-                      <p class="text-sm font-semibold heading-text truncate">{{ authService.displayName() }}</p>
-                      <p class="text-xs text-slate-400 truncate">{{ authService.user()?.email }}</p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Menu items -->
-                <div class="p-2">
-                  <a routerLink="/profile" (click)="closeUserMenu()" class="user-menu-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all duration-200">
-                    <fa-icon [icon]="faUser" class="text-slate-400" />
-                    Профиль
-                  </a>
-                  <a routerLink="/posts/drafts" (click)="closeUserMenu()" class="user-menu-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all duration-200">
-                    <fa-icon [icon]="faPenToSquare" class="text-slate-400" />
-                    Мои черновики
-                  </a>
-                  <a routerLink="/saved" (click)="closeUserMenu()" class="user-menu-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all duration-200">
-                    <fa-icon [icon]="faBookmark" class="text-slate-400" />
-                    Сохранённые
-                  </a>
-                  <!-- Admin links -->
-                  @if (authService.profile()?.roles?.includes('Admin') || authService.profile()?.roles?.includes('Manager')) {
-                    <div class="my-1.5 border-t border-white/10"></div>
-                    <!-- Пользователи -->
-                    <a routerLink="/admin/users" (click)="closeUserMenu()"
-                       class="user-menu-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all duration-200">
-                      <fa-icon [icon]="faUsers" class="text-slate-400" />
-                      Пользователи
-                    </a>
-                    <a routerLink="/admin/categories" (click)="closeUserMenu()" class="user-menu-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all duration-200">
-                      <fa-icon [icon]="faTag" class="text-slate-400" />
-                      Категории
-                    </a>
-                  }
-                  <!-- Divider -->
-                  <div class="my-1.5 border-t border-white/10"></div>
-
-                  <!-- Logout -->
-                  <button
-                    (click)="logout()"
-                    class="user-menu-item user-menu-logout w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all duration-200 text-rose-400 hover:text-rose-300"
-                  >
-                    <fa-icon [icon]="faArrowRightFromBracket" />
-                    Выйти
-                  </button>
-                </div>
-              </div>
-            }
-          </div>
-        }
-
-        <!-- Mobile menu button -->
-        <button
-          (click)="toggleMenu()"
-          class="md:hidden theme-btn w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer"
-          aria-label="Toggle menu"
-        >
-          @if (isMobileMenuOpen()) {
-            <fa-icon [icon]="faXmark" class="text-slate-300"/>
-          } @else {
-            <fa-icon [icon]="faBars" class="text-slate-300"/>
-          }
-
-        </button>
+      <!-- ── Строка заголовка окна ───────────────────── -->
+      <div class="term-titlebar">
+        <span class="term-titlebar-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="term-titlebar-title">cyberius — bash — {{ promptPath() }}</span>
+        <span class="term-titlebar-status hidden sm:inline">
+          <span class="term-led"></span>ONLINE
+        </span>
       </div>
-    </div>
 
-    <!-- Mobile Menu -->
-    @if (isMobileMenuOpen()) {
-      <div class="mt-2 glass-card rounded-2xl p-4 md:hidden animate-slideDown">
-        <nav class="flex flex-col gap-1">
+      <!-- ── Основная строка ───────────────────────────── -->
+      <div class="flex items-center justify-between gap-2 px-3 sm:px-4 py-2">
+
+        <!-- Prompt / logo -->
+        <a routerLink="/" class="term-prompt group min-w-0" aria-label="Cyberius — на главную">
+          <span class="term-prompt-user">cyberius</span><span class="term-prompt-sep">&#64;</span><span class="term-prompt-host">net</span><span class="term-prompt-sep">:</span><span class="term-prompt-path truncate">{{ promptPath() }}</span><span class="term-prompt-sep">$</span><span class="term-cursor" aria-hidden="true"></span>
+        </a>
+
+        <!-- Desktop nav -->
+        <nav class="hidden md:flex items-center gap-1 nav-segment" aria-label="Основная навигация">
           @for (link of navLinks; track link.href) {
             <a
-              [href]="link.href"
-              (click)="closeMenu()"
-              class="nav-link px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200"
+              [routerLink]="link.href"
+              routerLinkActive="nav-segment-active"
+              [routerLinkActiveOptions]="{ exact: link.exact }"
+              class="nav-segment-item"
+              [title]="link.label"
             >
-              {{ link.label }}
+              <span class="nav-pill" aria-hidden="true"></span>
+              <span class="nav-segment-label">
+                <span class="nav-key">[{{ link.key }}]</span>
+                <span>{{ link.cmd }}</span>
+              </span>
             </a>
           }
-          <!-- Mobile Login -->
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+
+          <!-- Search -->
+          <div class="relative search-wrapper">
+            <button (click)="toggleSearch($event)" class="theme-btn w-9 h-9 flex items-center justify-center" title="Поиск (grep)">
+              <fa-icon [icon]="faMagnifyingGlass" />
+            </button>
+            @if (showSearch()) {
+              <div class="absolute right-0 top-11 w-80 dropdown-solid p-2 animate-slideDown z-50">
+                <div class="term-dropdown-title">grep --posts</div>
+                <form (ngSubmit)="submitSearch()" class="flex gap-2">
+                  <div class="relative flex-1">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-neon-magenta font-bold select-none">&gt;</span>
+                    <input
+                      id="header-search"
+                      type="text"
+                      [ngModel]="searchQuery()"
+                      (ngModelChange)="searchQuery.set($event)"
+                      name="q"
+                      placeholder="поиск статей..."
+                      class="email-input w-full pl-7 pr-3 py-2 text-sm"
+                      (click)="$event.stopPropagation()"
+                    />
+                  </div>
+                  <button type="submit" class="btn-primary px-3 py-2 text-sm" aria-label="Искать">
+                    <fa-icon [icon]="faArrowRight" />
+                  </button>
+                </form>
+              </div>
+            }
+          </div>
+
+          <!-- Notifications -->
+          @if (authService.isAuthenticated()) {
+            <div class="relative notifications-wrapper">
+              <button (click)="toggleNotifications($event)" class="theme-btn w-9 h-9 flex items-center justify-center relative" title="Уведомления">
+                <fa-icon [icon]="faBell" />
+                @if (notifications.unreadCount() > 0) {
+                  <span class="term-badge-count">
+                    {{ notifications.unreadCount() > 9 ? '9+' : notifications.unreadCount() }}
+                  </span>
+                }
+              </button>
+
+              @if (showNotifications()) {
+                <div class="absolute right-0 top-11 w-80 dropdown-solid overflow-hidden z-50 animate-slideDown">
+                  <div class="flex items-center justify-between px-4 py-2.5 border-b border-white/10">
+                    <p class="term-dropdown-title mb-0!">tail -f notifications.log</p>
+                    @if (notifications.notifications().length > 0) {
+                      <button (click)="notifications.clearAll()" class="term-link-danger text-xs">[clear]</button>
+                    }
+                  </div>
+                  <div class="max-h-80 overflow-y-auto">
+                    @if (notifications.notifications().length === 0) {
+                      <div class="px-4 py-8 text-center text-slate-500 text-sm">
+                        <span class="text-neon-magenta">&gt;</span> нет новых событий<span class="term-cursor"></span>
+                      </div>
+                    } @else {
+                      @for (n of notifications.notifications(); track n.id) {
+                        <a
+                          [routerLink]="n.postSlug ? ['/posts', n.postSlug] : null"
+                          (click)="notifications.markRead(n.id); showNotifications.set(false)"
+                          class="user-menu-item items-start gap-3 px-4 py-3 border-b border-white/5 last:border-0"
+                          [class.opacity-60]="n.read"
+                        >
+                          <div class="w-8 h-8 rounded-full overflow-hidden shrink-0 user-avatar-btn flex items-center justify-center text-xs font-bold">
+                            @if (n.actorAvatarUrl; as rawUrl) {
+                              <img [src]="rawUrl.startsWith('http') ? rawUrl : authService.FILES_BASE + rawUrl" class="w-full h-full object-cover" [alt]="n.actorName"/>
+                            } @else {
+                              {{ n.actorName[0] }}
+                            }
+                          </div>
+                          <div class="flex-1 min-w-0">
+                            <p class="text-xs text-slate-300 leading-snug">{{ n.message }}</p>
+                            @if (n.postTitle) {
+                              <p class="text-[10px] text-slate-500 mt-0.5 truncate">{{ n.postTitle }}</p>
+                            }
+                          </div>
+                          @if (!n.read) {
+                            <span class="term-led mt-1"></span>
+                          }
+                        </a>
+                      }
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          <!-- Theme toggle -->
+          <button
+            (click)="themeService.toggle()"
+            class="theme-btn w-9 h-9 flex items-center justify-center"
+            [title]="themeService.theme() === 'dark' ? 'Светлая тема' : 'Тёмная тема'"
+            aria-label="Переключить тему"
+          >
+            @if (themeService.theme() === 'dark') {
+              <fa-icon [icon]="sunIcon" />
+            } @else {
+              <fa-icon [icon]="moonIcon" />
+            }
+          </button>
+
+          <!-- Не авторизован -->
           @if (!authService.isAuthenticated()) {
-            <button
-              (click)="openLogin(); closeMenu()"
-              class="mt-2 btn-primary w-full py-3 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2"
-            >
-              Войти
+            <button (click)="openLogin()" class="cta-btn hidden sm:flex items-center gap-2 px-4 py-1.5 text-sm">
+              <fa-icon [icon]="faArrowRightToBracket" />
+              login
             </button>
           }
-        </nav>
+
+          <!-- Авторизован -->
+          @if (authService.isAuthenticated()) {
+            <a routerLink="/posts/drafts" class="btn-secondary hidden lg:flex items-center gap-1.5 px-3 py-1.5 text-xs" title="Мои черновики">
+              <fa-icon [icon]="faPenToSquare" />
+              drafts
+            </a>
+            <div class="relative user-menu-wrapper">
+              <button
+                (click)="toggleUserMenu($event)"
+                class="user-avatar-btn w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold select-none overflow-hidden"
+                [title]="authService.user()?.email ?? ''"
+                aria-label="Меню пользователя"
+              >
+                @if (authService.avatarUrl()) {
+                  <img [src]="authService.avatarUrl()" alt="avatar" class="w-full h-full object-cover"/>
+                } @else {
+                  {{ authService.initials() }}
+                }
+              </button>
+
+              @if (showUserMenu()) {
+                <div class="absolute right-0 top-11 w-60 dropdown-solid overflow-hidden animate-slideDown z-50">
+                  <div class="px-4 py-3 border-b border-white/10">
+                    <p class="term-dropdown-title">whoami</p>
+                    <div class="flex items-center gap-3">
+                      <div class="user-avatar-btn w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0 overflow-hidden">
+                        @if (authService.avatarUrl()) {
+                          <img [src]="authService.avatarUrl()" alt="avatar" class="w-full h-full object-cover"/>
+                        } @else {
+                          {{ authService.initials() }}
+                        }
+                      </div>
+                      <div class="min-w-0">
+                        <p class="text-sm font-semibold heading-text truncate">{{ authService.displayName() }}</p>
+                        <p class="text-xs text-slate-400 truncate">{{ authService.user()?.email }}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="py-1.5">
+                    <a routerLink="/profile" (click)="closeUserMenu()" class="user-menu-item items-center gap-3 px-4 py-2 text-sm">
+                      <fa-icon [icon]="faUser" /> ./profile
+                    </a>
+                    <a routerLink="/posts/drafts" (click)="closeUserMenu()" class="user-menu-item items-center gap-3 px-4 py-2 text-sm">
+                      <fa-icon [icon]="faPenToSquare" /> ./drafts
+                    </a>
+                    <a routerLink="/saved" (click)="closeUserMenu()" class="user-menu-item items-center gap-3 px-4 py-2 text-sm">
+                      <fa-icon [icon]="faBookmark" /> ./saved
+                    </a>
+                    @if (authService.profile()?.roles?.includes('Admin') || authService.profile()?.roles?.includes('Manager')) {
+                      <div class="term-divider">sudo</div>
+                      <a routerLink="/admin/users" (click)="closeUserMenu()" class="user-menu-item items-center gap-3 px-4 py-2 text-sm">
+                        <fa-icon [icon]="faUsers" /> ./users
+                      </a>
+                      <a routerLink="/admin/categories" (click)="closeUserMenu()" class="user-menu-item items-center gap-3 px-4 py-2 text-sm">
+                        <fa-icon [icon]="faTag" /> ./categories
+                      </a>
+                    }
+                    <div class="term-divider"></div>
+                    <button (click)="logout()" class="user-menu-item user-menu-logout items-center gap-3 px-4 py-2 text-sm">
+                      <fa-icon [icon]="faArrowRightFromBracket" /> exit
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          <!-- Mobile menu -->
+          <button (click)="toggleMenu()" class="md:hidden theme-btn w-9 h-9 flex items-center justify-center" aria-label="Меню">
+            @if (isMobileMenuOpen()) {
+              <fa-icon [icon]="faXmark" />
+            } @else {
+              <fa-icon [icon]="faBars" />
+            }
+          </button>
+        </div>
       </div>
-    }
+
+      <!-- Mobile menu -->
+      @if (isMobileMenuOpen()) {
+        <div class="md:hidden border-t border-white/10 px-3 py-3 animate-slideDown">
+          <nav class="flex flex-col gap-0.5">
+            @for (link of navLinks; track link.href) {
+              <a
+                [routerLink]="link.href"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: link.exact }"
+                (click)="closeMenu()"
+                class="nav-link px-3 py-2.5 text-sm"
+              >
+                <span class="nav-key">[{{ link.key }}]</span> {{ link.cmd }}
+                <span class="text-slate-500 ml-2">// {{ link.label }}</span>
+              </a>
+            }
+            @if (!authService.isAuthenticated()) {
+              <button (click)="openLogin(); closeMenu()" class="mt-2 btn-primary w-full py-2.5 text-sm justify-center flex items-center gap-2">
+                login
+              </button>
+            }
+          </nav>
+        </div>
+      }
+    </div>
   </div>
 </header>
 

@@ -1,50 +1,52 @@
-<footer class="relative mt-20 border-t border-white/10">
-  <!-- Gradient top line -->
-  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-px bg-linear-to-r from-transparent via-sky-500 to-transparent"></div>
+<footer class="term-footer relative mt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6">
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+    <div class="term-footer-head">
+      <span>CYBERIUS(1)</span>
+      <span class="hidden sm:inline">Руководство разработчика</span>
+      <span>CYBERIUS(1)</span>
+    </div>
 
-      <!-- Brand -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mt-8">
+
+      <!-- NAME / DESCRIPTION -->
       <div class="md:col-span-2">
-        <div class="flex items-center gap-3 mb-4">
-          <div class="logo-icon w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-lg">
-            <span><fa-icon [icon]="faCode" size="lg"/> </span>
+        <h4 class="term-footer-section">NAME</h4>
+        <div class="flex items-center gap-3 mb-4 pl-4">
+          <div class="logo-icon w-9 h-9 flex items-center justify-center font-bold">
+            <fa-icon [icon]="faCode" />
           </div>
-          <div>
-            <span class="block font-bold text-sky-400">Cyberius</span>
-            <span class="block text-xs text-slate-400 font-mono">.NET & Angular</span>
+          <div class="leading-tight">
+            <span class="block font-bold text-sky-400">cyberius</span>
+            <span class="block text-xs text-slate-400">— блог о .NET &amp; Angular</span>
           </div>
         </div>
-        <p class="text-slate-400 text-sm leading-relaxed max-w-xs">
+        <h4 class="term-footer-section">DESCRIPTION</h4>
+        <p class="text-slate-400 text-sm leading-relaxed max-w-sm pl-4">
           Практические статьи о разработке на C# / .NET 10 и Angular 21+.
           Архитектура, паттерны, производительность и современные инструменты.
         </p>
 
-        <!-- Social Links -->
-        <div class="flex gap-3 mt-6">
+        <div class="flex gap-2 mt-6 pl-4">
           @for (socialLink of social; track socialLink.icon) {
-            <a [href]="socialLink.href" class="social-btn w-10 h-10 rounded-xl flex items-center justify-center glass-card hover:border-sky-500/50 transition-all duration-300 hover:scale-110" aria-label="{{socialLink.name}}">
-              <fa-icon [icon]="socialLink.icon" class="w-auto h-auto text-slate-300" size="lg" />
+            <a [href]="socialLink.href" target="_blank" rel="noopener" class="social-btn w-10 h-10 flex items-center justify-center" [attr.aria-label]="socialLink.name" [title]="socialLink.name">
+              <fa-icon [icon]="socialLink.icon" size="lg" />
             </a>
           }
         </div>
       </div>
 
-      <!-- Blog Links -->
+      <!-- Blog -->
       <div>
-        <h4 class="text-sm font-semibold text-sky-400 uppercase tracking-wider mb-4">Блог</h4>
-        <ul class="space-y-2">
+        <h4 class="term-footer-section">SEE ALSO</h4>
+        <ul class="space-y-1.5 pl-4">
           @for (link of links.blog; track link.slug) {
             <li>
               <a
                 routerLink="/posts"
                 [queryParams]="link.slug ? { categorySlug: link.slug } : {}"
-                class="text-slate-400 hover:text-sky-300 text-sm transition-colors duration-200 flex items-center gap-2 group"
-              >
-                <span class="w-1 h-1 rounded-full bg-slate-600 group-hover:bg-sky-400 transition-colors"></span>
-                {{ link.label }}
-              </a>
+                class="term-footer-link"
+              >{{ link.label }}</a>
             </li>
           }
         </ul>
@@ -52,31 +54,27 @@
 
       <!-- Resources -->
       <div>
-        <h4 class="text-sm font-semibold text-sky-400 uppercase tracking-wider mb-4">Ресурсы</h4>
-        <ul class="space-y-2">
+        <h4 class="term-footer-section">LINKS</h4>
+        <ul class="space-y-1.5 pl-4">
           @for (link of links.resources; track link.href) {
             <li>
-              <a [href]="link.href" class="text-slate-400 hover:text-sky-300 text-sm transition-colors duration-200 flex items-center gap-2 group" target="_blank" rel="noopener">
-                <span class="w-1 h-1 rounded-full bg-slate-600 group-hover:bg-sky-400 transition-colors"></span>
-                {{ link.label }}
-              </a>
+              <a [href]="link.href" class="term-footer-link" target="_blank" rel="noopener">{{ link.label }}</a>
             </li>
           }
         </ul>
       </div>
     </div>
+  </div>
 
-    <!-- Bottom Bar -->
-    <div class="mt-12 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="text-slate-500 text-sm font-mono">
-        &copy; {{ currentYear }} Cyberius - C# .NET & Angular
-      </p>
-      <div class="flex items-center gap-2 text-slate-500 text-sm">
-        <span>Сделано с</span>
-        <span class="text-rose-400 animate-pulse">♥</span>
-        <span>на</span>
-        <span class="font-mono text-sky-400">.NET 10 + Angular 21</span>
-      </div>
+  <!-- Status bar -->
+  <div class="term-statusbar">
+    <div class="max-w-7xl mx-auto px-0 sm:px-6 lg:px-8 flex items-stretch">
+      <span class="term-statusbar-mode">NORMAL</span>
+      <span class="term-statusbar-seg hidden sm:flex"><span class="term-led"></span>main</span>
+      <span class="term-statusbar-seg flex-1 min-w-0 truncate">&copy; {{ currentYear }} cyberius</span>
+      <span class="term-statusbar-seg hidden md:flex">utf-8</span>
+      <span class="term-statusbar-seg hidden sm:flex">.NET 10 + Angular 21</span>
+      <span class="term-statusbar-end">♥</span>
     </div>
   </div>
 </footer>

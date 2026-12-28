@@ -34,7 +34,8 @@
           <fa-icon [icon]="faMagnifyingGlass" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
           <input
             type="text"
-            [(ngModel)]="searchQuery"
+            [ngModel]="searchQuery()"
+            (ngModelChange)="searchQuery.set($event)"
             name="q"
             placeholder="Поиск статей..."
             class="email-input w-full pl-11 pr-4 py-3 rounded-xl text-sm"

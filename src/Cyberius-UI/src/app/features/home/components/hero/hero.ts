@@ -1,11 +1,12 @@
 import { Component, OnDestroy, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faAnglesDown, faArrowDown, faArrowRight, faStar } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'app-hero',
-  imports: [CommonModule, FaIconComponent],
+  imports: [CommonModule, FaIconComponent, RouterLink],
   templateUrl: './hero.html',
   styleUrl: './hero.css',
 })
@@ -15,13 +16,13 @@ export class Hero implements OnInit, OnDestroy {
   codeLines = [
     { text: 'var app = WebApplication.CreateBuilder(args)', color: 'text-slate-300' },
     { text: '    .AddServices()', color: 'text-sky-400' },
-    { text: '    .ConfigureOpenApi()', color: 'text-cyan-400' },
+    { text: '    .ConfigureOpenApi()', color: 'text-neon-magenta' },
     { text: '    .Build();', color: 'text-slate-300' },
     { text: '', color: '' },
     { text: 'app.MapGet("/posts", async (IPostsService svc)', color: 'text-slate-300' },
-    { text: '    => await svc.GetAllAsync());', color: 'text-emerald-400' },
+    { text: '    => await svc.GetAllAsync());', color: 'text-neon-lime' },
     { text: '', color: '' },
-    { text: 'await app.RunAsync();', color: 'text-amber-400' },
+    { text: 'await app.RunAsync();', color: 'text-neon-magenta' },
   ];
 
   visibleLines = signal(0);

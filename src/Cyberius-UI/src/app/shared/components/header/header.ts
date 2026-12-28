@@ -1,6 +1,8 @@
-import { Component, HostListener, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, computed, HostListener, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { filter, map } from 'rxjs';
 import { CommonModule } from '@angular/common';
-import { Router, RouterModule } from '@angular/router';
+import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { ThemeService } from '../../../core/services/theme.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import {
@@ -66,10 +68,24 @@ export class Header implements OnInit, OnDestroy {
   modal = signal<ModalView>('none');
 
   navLinks = [
-    { label: 'Главная', href: '/', exact: true, icon: faHouse },
-    { label: 'Статьи', href: '/posts', exact: false, icon: faEnvelopesBulk },
-    { label: 'Обо мне', href: '/about', exact: false, icon: faAddressBook },
+    { label: 'Главная', cmd: 'home', key: '~', href: '/', exact: true, icon: faHouse },
+    { label: 'Статьи', cmd: 'posts', key: '>', href: '/posts', exact: false, icon: faEnvelopesBulk },
+    { label: 'Обо мне', cmd: 'about', key: '@', href: '/about', exact: false, icon: faAddressBook },
   ];
+
+  /** Текущий путь для строки приглашения: ~/posts/some-slug */
+  private readonly url = toSignal(
+    this.router.events.pipe(
+      filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+      map((e) => e.urlAfterRedirects),
+    ),
+    { initialValue: this.router.url },
+  );
+  readonly promptPath = computed(() => {
+    const path = (this.url() ?? '/').split(/[?#]/)[0].replace(/\/$/, '');
+    const short = path.length > 28 ? path.slice(0, 27) + '…' : path;
+    return '~' + short;
+  });
 
   ngOnInit(): void {
     // Подключаем SignalR если уже авторизован

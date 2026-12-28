@@ -6,10 +6,11 @@ import { Footer } from './shared/components/footer/footer';
 import { ToastContainer } from './shared/components/toast-container/toast-container';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faAnglesUp } from '@fortawesome/free-solid-svg-icons';
+import { NeonBackground } from './shared/components/neon-background/neon-background';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, Footer, ToastContainer, FaIconComponent],
+  imports: [RouterOutlet, Header, Footer, ToastContainer, FaIconComponent, NeonBackground],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
